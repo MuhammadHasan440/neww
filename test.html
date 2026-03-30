@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Reviews - Creator Inc</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+       
+    </style>
+</head>
+<body class="antialiased">
+
+ 
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 4;
+        const track = document.getElementById('sliderTrack');
+        const cards = document.querySelectorAll('.testimonial-card');
+        const dots = document.querySelectorAll('.dot');
+        
+        function updateSlider(index) {
+            // Update cards
+            cards.forEach((card, i) => {
+                if (i === index) {
+                    card.classList.remove('side');
+                    card.classList.add('active');
+                } else {
+                    card.classList.remove('active');
+                    card.classList.add('side');
+                }
+            });
+            
+            // Update dots
+            dots.forEach((dot, i) => {
+                if (i === index) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+            
+            // Center the active card
+            const cardWidth = cards[0].offsetWidth + 24; // width + gap
+            const offset = (window.innerWidth / 2) - (cardWidth / 2) - (index * cardWidth);
+            track.style.transform = `translateX(${offset}px)`;
+            
+            currentSlide = index;
+        }
+        
+        // Click on dots
+        dots.forEach(dot => {
+            dot.addEventListener('click', function() {
+                const index = parseInt(this.getAttribute('data-dot'));
+                updateSlider(index);
+            });
+        });
+        
+        // Click on cards
+        cards.forEach(card => {
+            card.addEventListener('click', function() {
+                const index = parseInt(this.getAttribute('data-index'));
+                updateSlider(index);
+            });
+        });
+        
+        // Auto-rotate every 5 seconds
+        setInterval(() => {
+            const nextIndex = (currentSlide + 1) % totalSlides;
+            updateSlider(nextIndex);
+        }, 5000);
+        
+        // Initialize position
+        updateSlider(1);
+        
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            updateSlider(currentSlide);
+        });
+    </script>
+
+</body>
+</html>
+
+
+

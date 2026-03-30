@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creator Inc - Your Business Starts Here</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .hero-bg {
+            background-image: url('/images/hero-bg.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        .hero-overlay {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.85) 0%, rgba(37, 99, 235, 0.9) 100%);
+        }
+        .form-shadow {
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+        .input-focus:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+          .tab-active {
+            color: #1e40af;
+            border-bottom: 6px solid #1e40af;
+            border-radius: 5px;
+        }
+        .tab-inactive {
+            color: #9ca3af;
+            border-bottom: 2px solid transparent;
+        }
+        .tab-inactive:hover {
+            color: #6b7280;
+        }
+        .dashboard-shadow {
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.15);
+        }
+
+        .bg-custom-blue {
+            background-color: #334EB1;
+        }
+        .card-shadow {
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+        .card-transition {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .slide-enter {
+            transform: translateX(100px);
+            opacity: 0;
+        }
+        .slide-active {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        .slide-exit {
+            transform: translateX(-100px);
+            opacity: 0;
+        }
+        .list-item {
+            transition: all 0.3s ease;
+        }
+        .list-item:hover {
+            transform: translateX(5px);
+        }
+        .list-item.active {
+            color: white;
+            font-weight: 600;
+        }
+        .list-item.active::before {
+            background-color: white;
+            transform: scale(1.2);
+        }
+        .dot {
+            transition: all 0.3s ease;
+        }
+        .dot.active {
+            background-color: white;
+            transform: scale(1.3);
+        }
+
+         .package-card {
+            background: linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 100%);
+            border: 1px solid #c7d2fe;
+        }
+        .check-icon {
+            color: #4f46e5;
+        }
+         .bg-custom-blue {
+            background-color: #334EB1;
+        }
+        .testimonial-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .testimonial-card.active {
+            transform: scale(1);
+            opacity: 1;
+            z-index: 10;
+        }
+        .testimonial-card.side {
+            transform: scale(0.9);
+            opacity: 0.7;
+        }
+        .star-rating {
+            color: #334EB1;
+        }
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.4);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .dot.active {
+            background-color: white;
+            transform: scale(1.2);
+        }
+        .slider-container {
+            overflow: hidden;
+            position: relative;
+        }
+        .slider-track {
+            display: flex;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation Bar -->
+    <nav class="absolute top-0 left-0 right-0 z-50 px-6 py-5">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center space-x-2">
+                <div class="w-60 h-16 flex items-center justify-center">
+                   <img src="/images/logo.png" alt="Creator Inc Logo">
+                </div>
+            </div>
+            
+            <!-- Navigation Links -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#" class="text-white/90 hover:text-white text-sm font-medium transition">Product</a>
+                <a href="#" class="text-white/90 hover:text-white text-sm font-medium transition">Solutions</a>
+                <a href="#" class="text-white/90 hover:text-white text-sm font-medium transition">Resources</a>
+                <a href="#" class="text-white/90 hover:text-white text-sm font-medium transition">Pricing</a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen hero-bg">
+        <!-- Blue Overlay -->
+        <div class="absolute inset-0 hero-overlay"></div>
+        
+        <!-- Optional additional overlay image -->
+        <div class="absolute inset-0 opacity-30" style="background-image: url('/images/hero-overlay.png'); background-size: cover; background-position: center;"></div>
+        
+        <!-- Content Container -->
+        <div class="relative z-10 max-w-7xl mx-auto px-6 pt-32 pb-20 min-h-screen flex items-center">
+            <div class="grid lg:grid-cols-2 gap-12 items-center w-full">
+                
+                <!-- Left Content -->
+                <div class="text-white space-y-6">
+                    <h1 class="text-5xl lg:text-6xl font-bold leading-tight">
+                        Your Business<br>Starts Here
+                    </h1>
+                    <p class="text-lg text-white/90 max-w-lg leading-relaxed">
+                        We help you legally launch, structure, and manage your business — all in one place.
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <button class="px-8 py-3 bg-blue-700 hover:bg-blue-800 text-white font-medium rounded-lg transition shadow-lg">
+                            Get Started
+                        </button>
+                        <button class="px-8 py-3 bg-white/10 hover:bg-white/20 text-white font-medium rounded-lg backdrop-blur-sm transition border border-white/30">
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Right Form Card -->
+                <div class="flex justify-center lg:justify-end">
+                    <div class="bg-white rounded-2xl p-8 w-full max-w-md form-shadow">
+                        <h2 class="text-xl font-semibold text-gray-800 mb-6">Get Your LLC Now!</h2>
+                        
+                        <form class="space-y-4">
+                            <!-- Step 1 -->
+                            <div class="space-y-2">
+                                <div class="flex items-center space-x-2 text-sm text-gray-600 mb-1">
+                                    <span class="w-5 h-5 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-xs font-medium">1</span>
+                                    <span>Select your business type</span>
+                                </div>
+                                <div class="relative">
+                                    <select class="w-full px-4 py-3 border border-gray-200 rounded-lg appearance-none bg-white text-gray-700 input-focus outline-none transition">
+                                        <option>Liability Limited LLC</option>
+                                        <option>Corporation</option>
+                                        <option>Non-Profit</option>
+                                        <option>Partnership</option>
+                                    </select>
+                                    <div class="absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
+                                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Step 2 -->
+                            <div class="space-y-2">
+                                <div class="flex items-center space-x-2 text-sm text-gray-600 mb-1">
+                                    <span class="w-5 h-5 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-xs font-medium">2</span>
+                                    <span>Select your state</span>
+                                </div>
+                                <div class="relative">
+                                    <select class="w-full px-4 py-3 border border-gray-200 rounded-lg appearance-none bg-white text-gray-700 input-focus outline-none transition">
+                                        <option>Select State</option>
+                                        <option>California</option>
+                                        <option>Texas</option>
+                                        <option>New York</option>
+                                        <option>Florida</option>
+                                        <option>Delaware</option>
+                                    </select>
+                                    <div class="absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
+                                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Submit Button -->
+                            <button type="submit" class="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition flex items-center justify-center space-x-2 group">
+                                <span>Save & Continue</span>
+                                <svg class="w-5 h-5 transform group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                                </svg>
+                            </button>
+                        </form>
+                        
+                        <!-- Trust Badge -->
+                        <div class="mt-4 flex items-center justify-center space-x-2 text-xs text-gray-500">
+                            <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                            </svg>
+                            <span>95% of our clients choose an LLC in their home state</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom Logos Section - Updated with actual image -->
+        <!-- <div class="relative z-10 py-8 border-t border-gray-100 -mt-12">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="flex justify-center items-center">
+                    <img src="images/hero-bottom.png" alt="Trusted Partners - Bank of America, 1-800Accountant, QuickBooks, ADP, Forbes, Chase for Business" class="max-w-full h-auto object-contain">
+                </div>
+            </div>
+        </div> -->
+    </section>
+
+
+
+      <!-- How it Works Section -->
+    <section class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            
+            <!-- Section Heading -->
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-blue-900">How it Works</h2>
+            </div>
+            
+            <!-- Tabs Navigation -->
+            <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 mb-16 ">
+                <button class="tab-active pb-4 text-sm font-medium transition px-2">
+                    Set Up Your Business
+                </button>
+                <button class="tab-inactive pb-4 text-sm font-medium transition px-2">
+                    Get Your EIN
+                </button>
+                <button class="tab-inactive pb-4 text-sm font-medium transition px-2">
+                    Business Account
+                </button>
+                <button class="tab-inactive pb-4 text-sm font-medium transition px-2">
+                    Track Everything
+                </button>
+            </div>
+            
+            <!-- Dashboard Image -->
+            <div class="flex justify-center mb-12">
+                <div class="relative w-full max-w-3xl">
+                    <img src="/images/center.png" alt="Creator Inc Dashboard - Business Management Interface" 
+                         class="w-full h-auto rounded-lg dashboard-shadow border border-gray-100">
+                </div>
+            </div>
+            
+            <!-- Description Text -->
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <p class="text-gray-500 text-sm leading-relaxed">
+                    Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry standard.
+                </p>
+            </div>
+            
+            <!-- CTA Button -->
+            <div class="text-center">
+                <button class="px-8 py-3 bg-blue-700 hover:bg-blue-800 text-white font-medium rounded-lg transition shadow-md">
+                    Get Started
+                </button>
+            </div>
+            
+        </div>
+    </section>
+
+
+
+        <!-- What You Get Section -->
+    <section class="bg-custom-blue min-h-screen py-20 px-20">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-16 items-center min-h-[600px]">
+                
+                <!-- Left Side Content -->
+                <div class="text-white space-y-8">
+                    <div>
+                        <h2 class="text-4xl font-bold mb-6">What You Get</h2>
+                        <p class="text-white/80 text-sm leading-relaxed max-w-md">
+                            Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry standard Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry standard.
+                        </p>
+                    </div>
+                    
+                    <!-- Clickable List Items -->
+                    <div class="space-y-4">
+                        <div class="list-item active flex items-center space-x-3 cursor-pointer group" data-index="0">
+                            <span class="w-2 h-2 rounded-full bg-white/50 group-hover:bg-white transition"></span>
+                            <span class="text-sm">LLC Registration</span>
+                        </div>
+                        <div class="list-item flex items-center space-x-3 cursor-pointer group text-white/70" data-index="1">
+                            <span class="w-2 h-2 rounded-full bg-white/50 group-hover:bg-white transition"></span>
+                            <span class="text-sm">Document Filing</span>
+                        </div>
+                        <div class="list-item flex items-center space-x-3 cursor-pointer group text-white/70" data-index="2">
+                            <span class="w-2 h-2 rounded-full bg-white/50 group-hover:bg-white transition"></span>
+                            <span class="text-sm">Status Tracking</span>
+                        </div>
+                        <div class="list-item flex items-center space-x-3 cursor-pointer group text-white/70" data-index="3">
+                            <span class="w-2 h-2 rounded-full bg-white/50 group-hover:bg-white transition"></span>
+                            <span class="text-sm">Secure Dashboard</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Side Cards Container -->
+                <div class="relative flex items-center justify-center">
+                    
+                    <!-- Cards Stack -->
+                    <div class="relative w-full max-w-md h-[400px]" id="cardsContainer">
+                        
+                        <!-- Card 1: LLC Registration -->
+                        <div class="card absolute inset-0 bg-white rounded-2xl p-8 card-shadow card-transition slide-active" data-card="0">
+                            <div class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mb-6">
+                                <span class="text-2xl font-bold text-blue-900">01</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4">LLC Registration</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed">
+                                Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry standard.Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry standard.
+                            </p>
+                        </div>
+                        
+                        <!-- Card 2: Document Filing -->
+                        <div class="card absolute inset-0 bg-white rounded-2xl p-8 card-shadow card-transition slide-enter" data-card="1" style="z-index: -1;">
+                            <div class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mb-6">
+                                <span class="text-2xl font-bold text-blue-900">02</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4">Document Filing</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed">
+                                Streamline your paperwork with our automated document filing system. We handle all the complex forms and submissions required for your business formation, ensuring accuracy and compliance with state regulations.
+                            </p>
+                        </div>
+                        
+                        <!-- Card 3: Status Tracking -->
+                        <div class="card absolute inset-0 bg-white rounded-2xl p-8 card-shadow card-transition slide-enter" data-card="2" style="z-index: -2;">
+                            <div class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mb-6">
+                                <span class="text-2xl font-bold text-blue-900">03</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4">Status Tracking</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed">
+                                Stay informed with real-time status updates on your business formation. Our dashboard provides complete visibility into every step of the process, from initial filing to final approval.
+                            </p>
+                        </div>
+                        
+                        <!-- Card 4: Secure Dashboard -->
+                        <div class="card absolute inset-0 bg-white rounded-2xl p-8 card-shadow card-transition slide-enter" data-card="3" style="z-index: -3;">
+                            <div class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mb-6">
+                                <span class="text-2xl font-bold text-blue-900">04</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4">Secure Dashboard</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed">
+                                Access your business information anytime, anywhere through our bank-grade secure dashboard. Manage documents, track compliance deadlines, and store important files in one protected location.
+                            </p>
+                        </div>
+                        
+                    </div>
+                    
+                    <!-- Dots Indicator -->
+                    <div class="absolute right-0 top-1/2 transform -translate-y-1/2 flex flex-col space-y-3">
+                        <div class="dot w-2 h-2 rounded-full bg-white/40 cursor-pointer active" data-dot="0"></div>
+                        <div class="dot w-2 h-2 rounded-full bg-white/40 cursor-pointer" data-dot="1"></div>
+                        <div class="dot w-2 h-2 rounded-full bg-white/40 cursor-pointer" data-dot="2"></div>
+                        <div class="dot w-2 h-2 rounded-full bg-white/40 cursor-pointer" data-dot="3"></div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+      <!-- Pricing & Plans Section -->
+    <section class="py-20 px-6 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Left Side Content -->
+                <div class="space-y-8">
+                    <div>
+                        <h2 class="text-5xl font-bold text-blue-900 mb-6 leading-tight">
+                            Pricing &<br>Plans
+                        </h2>
+                        <p class="text-gray-500 text-base leading-relaxed max-w-md">
+                            We help you legally launch, structure, and manage your business — all in one place.
+                        </p>
+                    </div>
+                    
+                    <!-- Buttons -->
+                    <div class="flex flex-wrap gap-4">
+                        <button class="px-8 py-3 bg-blue-700 hover:bg-blue-800 text-white font-medium rounded-lg transition shadow-md">
+                            Get Started
+                        </button>
+                        <button class="px-8 py-3 bg-white hover:bg-gray-50 text-gray-700 font-medium rounded-lg transition border border-gray-300">
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Right Side Package Card -->
+                <div class="flex justify-center lg:justify-end">
+                    <div class="package-card rounded-2xl p-6 w-full max-w-lg">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            
+                            <!-- Left: Image -->
+                            <div class="rounded-xl overflow-hidden bg-blue-900">
+                                <img src="/images/package.png" alt="Premium Package" class="w-full h-full object-cover min-h-[300px]">
+                            </div>
+                            
+                            <!-- Right: Content -->
+                            <div class="flex flex-col justify-between py-2">
+                                <div>
+                                    <span class="text-xs font-semibold text-gray-500 tracking-wider uppercase">Premium Package</span>
+                                    
+                                    <div class="mt-2 mb-6">
+                                        <span class="text-4xl font-bold text-blue-900">$399.99</span>
+                                    </div>
+                                    
+                                    <!-- Features List -->
+                                    <ul class="space-y-3">
+                                        <li class="flex items-start space-x-3">
+                                            <svg class="w-5 h-5 check-icon mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                            </svg>
+                                            <span class="text-sm text-gray-600">Everything in Standard, plus</span>
+                                        </li>
+                                        <li class="flex items-start space-x-3">
+                                            <svg class="w-5 h-5 check-icon mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                            </svg>
+                                            <span class="text-sm text-gray-600">Clay bar paint decontamination</span>
+                                        </li>
+                                        <li class="flex items-start space-x-3">
+                                            <svg class="w-5 h-5 check-icon mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                            </svg>
+                                            <span class="text-sm text-gray-600">3-month paint sealant protection</span>
+                                        </li>
+                                        <li class="flex items-start space-x-3">
+                                            <svg class="w-5 h-5 check-icon mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                            </svg>
+                                            <span class="text-sm text-gray-600">Interior deep clean & UV protection</span>
+                                        </li>
+                                        <li class="flex items-start space-x-3">
+                                            <svg class="w-5 h-5 check-icon mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                            </svg>
+                                            <span class="text-sm text-gray-600">Leather/fabric conditioning</span>
+                                        </li>
+                                        <li class="flex items-start space-x-3">
+                                            <svg class="w-5 h-5 check-icon mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                            </svg>
+                                            <span class="text-sm text-gray-600">Steam sanitization of touchpoints</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                
+                                <!-- Bottom Text & Button -->
+                                <div class="mt-6 pt-4 border-t border-indigo-200">
+                                    <p class="text-xs text-gray-500 mb-4 leading-relaxed">
+                                        Adds lasting protection & deeper clarity — perfect for monthly needs.
+                                    </p>
+                                    <button class="w-full px-6 py-2.5 bg-white hover:bg-gray-50 text-gray-700 text-sm font-medium rounded-lg transition border border-gray-300 shadow-sm">
+                                        Learn More
+                                    </button>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+
+    
+
+  <!-- Optional: Add JavaScript for tab switching functionality -->
+    <script>
+        // Simple tab switching logic
+        const tabs = document.querySelectorAll('button[class*="tab-"]');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs
+                tabs.forEach(t => {
+                    t.classList.remove('tab-active');
+                    t.classList.add('tab-inactive');
+                });
+                // Add active class to clicked tab
+                this.classList.remove('tab-inactive');
+                this.classList.add('tab-active');
+            });
+        });
+
+          let currentCard = 0;
+        const totalCards = 4;
+        const cards = document.querySelectorAll('.card');
+        const dots = document.querySelectorAll('.dot');
+        const listItems = document.querySelectorAll('.list-item');
+        
+        function showCard(index) {
+            // Update cards
+            cards.forEach((card, i) => {
+                if (i === index) {
+                    card.classList.remove('slide-enter', 'slide-exit');
+                    card.classList.add('slide-active');
+                    card.style.zIndex = 1;
+                } else if (i < index) {
+                    card.classList.remove('slide-active', 'slide-enter');
+                    card.classList.add('slide-exit');
+                    card.style.zIndex = -1;
+                } else {
+                    card.classList.remove('slide-active', 'slide-exit');
+                    card.classList.add('slide-enter');
+                    card.style.zIndex = -1;
+                }
+            });
+            
+            // Update dots
+            dots.forEach((dot, i) => {
+                if (i === index) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+            
+            // Update list items
+            listItems.forEach((item, i) => {
+                if (i === index) {
+                    item.classList.add('active');
+                    item.classList.remove('text-white/70');
+                } else {
+                    item.classList.remove('active');
+                    item.classList.add('text-white/70');
+                }
+            });
+            
+            currentCard = index;
+        }
+        
+        // Click on list items
+        listItems.forEach(item => {
+            item.addEventListener('click', function() {
+                const index = parseInt(this.getAttribute('data-index'));
+                showCard(index);
+            });
+        });
+        
+        // Click on dots
+        dots.forEach(dot => {
+            dot.addEventListener('click', function() {
+                const index = parseInt(this.getAttribute('data-dot'));
+                showCard(index);
+            });
+        });
+        
+        // Click on card to go next
+        cards.forEach(card => {
+            card.addEventListener('click', function() {
+                const nextIndex = (currentCard + 1) % totalCards;
+                showCard(nextIndex);
+            });
+        });
+        
+        // Auto-rotate every 5 seconds
+        setInterval(() => {
+            const nextIndex = (currentCard + 1) % totalCards;
+            showCard(nextIndex);
+        }, 5000);
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+"""
+
+
+
